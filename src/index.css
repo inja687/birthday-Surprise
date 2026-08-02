@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------- Global base ---------- */
+html,
+body,
+#root {
+  height: 100%;
+  background: #0b0714;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  color: #f5eefc;
+  overflow-x: hidden;
+  /* Cute custom cursor: a tiny crown so every click feels regal */
+  cursor:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 32 32'><text y='24' font-size='24'>👑</text></svg>")
+      4 28,
+    auto;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: "Baloo 2", cursive;
+}
+
+/* Buttons & interactive elements get a sparkle cursor */
+button,
+a,
+[role="button"] {
+  cursor:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 32 32'><text y='24' font-size='24'>✨</text></svg>")
+      14 14,
+    pointer;
+}
+
+/* ---------- Scrollbar ---------- */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #130b24;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #ff3d9a, #9a5bff);
+  border-radius: 10px;
+}
+
+/* ---------- Reusable glass panel ---------- */
+.glass-card {
+  background: rgba(29, 18, 51, 0.55);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- Gradient text ---------- */
+.gradient-text {
+  background: linear-gradient(90deg, #ff6fb5, #ffd76a, #b98cff, #ff6fb5);
+  background-size: 300% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 4s linear infinite;
+}
+
+/* ---------- Reduced motion respect ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ---------- Focus visibility (accessibility) ---------- */
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #ffd76a;
+  outline-offset: 2px;
+}
